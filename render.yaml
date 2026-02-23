@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: nanobanana-mcp
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11"
+      - key: GEMINI_API_KEY
+        sync: false  # set manually in Render dashboard
+      - key: NANOBANANA_MODEL
+        value: "pro"
